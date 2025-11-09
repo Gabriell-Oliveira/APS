@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Listagem de Pessoas</title>
+</h:head>
+<h:body>
+<h:form id="formListagem">
+
+    <p:panelGrid columns="3">
+        <p:outputLabel value="Idade maior que:"/>
+        <p:inputText value="#{pessoaBean.filtroIdade}"/>
+        <p:commandButton value="Filtrar" action="#{pessoaBean.filtrarPorIdade()}" update="tabela"/>
+    </p:panelGrid>
+
+    <p:dataTable id="tabela" value="#{pessoaBean.pessoas}" var="p" paginator="true" rows="10">
+
+        <p:column headerText="ID">
+            <h:outputText value="#{p.id}"/>
+        </p:column>
+
+        <p:column headerText="Nome">
+            <h:outputText value="#{p.nome}"/>
+        </p:column>
+
+        <p:column headerText="Idade">
+            <h:outputText value="#{p.idade}"/>
+        </p:column>
+
+    </p:dataTable>
+
+    <p:link outcome="index" value="Voltar ao Cadastro"/>
+
+</h:form>
+</h:body>
+</html>
